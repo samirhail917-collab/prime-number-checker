@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prime Number Checker</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.7}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Prime Number Checker</h1>
+<p>Check whether a whole number is prime. If it is not, the smallest factor is shown.</p>
+<label>Number <input id="n" type="number" step="1" value="97"></label>
+<button id="go">Check</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">A prime number has exactly two factors: 1 and itself.</p>
+</main>
+<script>
+document.getElementById('go').onclick=()=>{const n=Number(document.getElementById('n').value);let msg='Enter a whole number greater than 1.';if(Number.isInteger(n)&&n>1){let f=0;for(let i=2;i*i<=n;i++){if(n%i===0){f=i;break;}}msg=f?`<strong>${n}</strong> is not prime. Its smallest factor is <strong>${f}</strong>, and ${n} = ${f} × ${n/f}.`:`<strong>${n}</strong> is prime.`;}document.getElementById('out').innerHTML=msg;};
+document.getElementById('go').click();
+</script></body></html>
